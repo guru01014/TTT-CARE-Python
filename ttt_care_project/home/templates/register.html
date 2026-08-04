@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - TTT CARE</title>
+</head>
+<body style="font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 350px;">
+        <h2 style="color: #0f172a; margin-bottom: 20px;">Register with Email</h2>
+        {% if error %}<p style="color: red; font-size: 13px;">{{ error }}</p>{% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label style="font-size: 13px; font-weight: 600; color: #334155;">Email Address</label>
+            <input type="email" name="email" required style="width: 100%; padding: 10px; margin: 8px 0 15px 0; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <button type="submit" style="width: 100%; padding: 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Send OTP Code</button>
+        </form>
+        <p style="margin-top: 15px; font-size: 13px; text-align: center;">Already have an account? <a href="{% url 'login' %}" style="color: #0284c7;">Login</a></p>
+    </div>
+</body>
+</html>

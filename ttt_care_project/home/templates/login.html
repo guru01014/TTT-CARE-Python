@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - TTT CARE</title>
+</head>
+<body style="font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 350px;">
+        <h2 style="color: #0f172a; margin-bottom: 20px;">Login to TTT CARE</h2>
+        {% if form.errors %}
+            <p style="color: red; font-size: 13px;">Invalid username or password.</p>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label style="font-size: 13px; font-weight: 600; color: #334155;">Username / Email</label>
+            <input type="text" name="username" required style="width: 100%; padding: 10px; margin: 8px 0 15px 0; border: 1px solid #cbd5e1; border-radius: 6px;">
+            
+            <label style="font-size: 13px; font-weight: 600; color: #334155;">Password</label>
+            <input type="password" name="password" required style="width: 100%; padding: 10px; margin: 8px 0 10px 0; border: 1px solid #cbd5e1; border-radius: 6px;">
+            
+            <!-- Forgot Password Link -->
+            <div style="text-align: right; margin-bottom: 15px;">
+                <a href="{% url 'forgot_password' %}" style="color: #0284c7; font-size: 12px; text-decoration: none;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Login</button>
+        </form>
+        <p style="margin-top: 15px; font-size: 13px; text-align: center;">Don't have an account? <a href="{% url 'register' %}" style="color: #0284c7;">Register</a></p>
+    </div>
+</body>
+</html>

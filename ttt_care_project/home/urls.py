@@ -1,6 +1,21 @@
 from django.urls import path
-from .views import home_view
+from django.contrib.auth.views import LogoutView
+from django.conf import settings
+from django.conf.urls.static import static
+from . import views
 
 urlpatterns = [
-    path('', home_view, name='home'),
+    path('', views.home_view, name='home'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', LogoutView.as_view(next_page='home'), name='logout'),
+    path('register/', views.register_view, name='register'),
+    path('verify-otp/', views.verify_otp_view, name='verify_otp'),
+    path('set-password/', views.set_password_view, name='set_password'),
+    path('forgot-password/', views.forgot_password_view, name='forgot_password'),
+    path('verify-reset-otp/', views.verify_reset_otp_view, name='verify_reset_otp'),
+    path('reset-new-password/', views.reset_new_password_view, name='reset_new_password'),
+    path('edit-profile/', views.edit_profile_view, name='edit_profile'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

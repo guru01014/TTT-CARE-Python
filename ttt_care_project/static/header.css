@@ -1,6 +1,6 @@
 /* ==========================================================================
-   1. CSS Variables & Theme Configuration (Light & Dark Mode)
-   ========================================================================== */
+    1. CSS Variables & Theme Configuration (Light & Dark Mode)
+    ========================================================================== */
 :root {
     --primary-color: #0284c7;
     --primary-dark: #0369a1;
@@ -31,8 +31,8 @@
 }
 
 /* ==========================================================================
-   2. Global Reset & Typography
-   ========================================================================== */
+    2. Global Reset & Typography
+    ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -57,8 +57,8 @@ ul {
 }
 
 /* ==========================================================================
-   3. HEADER 1: Utility Top Bar & Social Icons
-   ========================================================================== */
+    3. HEADER 1: Utility Top Bar & Social Icons
+    ========================================================================== */
 .header-top {
     background-color: var(--bg-top);
     color: var(--text-top);
@@ -120,8 +120,8 @@ ul {
 }
 
 /* ==========================================================================
-   4. HEADER 2: Main Navigation Bar
-   ========================================================================== */
+    4. HEADER 2: Main Navigation Bar
+    ========================================================================== */
 .header-main {
     position: sticky;
     top: 0;
@@ -191,8 +191,8 @@ ul {
 }
 
 /* ==========================================================================
-   5. Dropdown Menus Design
-   ========================================================================== */
+    5. Dropdown & Profile Menu Design
+    ========================================================================== */
 .dropdown {
     position: relative;
 }
@@ -220,7 +220,8 @@ ul {
     transform: translateY(0);
 }
 
-.dropdown-content li a {
+.dropdown-content li a,
+.dropdown-content li button {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -228,23 +229,37 @@ ul {
     font-size: 13px;
     font-weight: 500;
     color: var(--text-main);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
-.dropdown-content li a i {
+.dropdown-content li a i,
+.dropdown-content li button i {
     color: var(--primary-color);
     width: 16px;
     text-align: center;
 }
 
-.dropdown-content li a:hover {
+.dropdown-content li a:hover,
+.dropdown-content li button:hover {
     background-color: rgba(2, 132, 199, 0.1);
     color: var(--text-hover);
 }
 
+/* Profile Dropdown Specific Alignment (Right Side Safety if needed) */
+#dropdown-profile .dropdown-content {
+    left: auto;
+    right: 0;
+}
+
 /* ==========================================================================
-   6. Action Buttons & RGB Glow Animation
-   ========================================================================== */
+    6. Action Buttons & RGB Glow Animation
+    ========================================================================== */
 .header-actions {
     display: flex;
     align-items: center;
@@ -303,8 +318,8 @@ ul {
 }
 
 /* ==========================================================================
-   7. Responsive Media Queries (All Devices Covered)
-   ========================================================================== */
+    7. Responsive Media Queries (All Devices Covered)
+    ========================================================================== */
 
 /* Tablet & Smaller Laptops (<= 1024px) */
 @media (max-width: 1024px) {
@@ -344,7 +359,7 @@ ul {
         padding: 10px 12px;
     }
 
-    /* Mobile Dropdown Menu Handling */
+    /* Mobile Dropdown & Profile Menu Handling */
     .dropdown-content {
         position: static;
         box-shadow: none;
@@ -357,6 +372,11 @@ ul {
         visibility: visible;
         transform: none;
         transition: max-height 0.3s ease;
+    }
+
+    #dropdown-profile .dropdown-content {
+        padding-left: 15px;
+        right: auto;
     }
 
     .dropdown.open .dropdown-content {
@@ -404,7 +424,7 @@ ul {
     }
 
     .btn-contact {
-        display: none; /* খুব ছোট স্ক্রিনে কন্টাক্ট বাটন হাইড করে জায়গা বাঁচানো হয়েছে, চাইলে রাখতে পারেন */
+        display: none; /* খুব ছোট স্ক্রিনে কন্টাক্ট বাটন হাইড করে জায়গা বাঁচানো হয়েছে */
     }
 
     .theme-toggle, .menu-toggle {

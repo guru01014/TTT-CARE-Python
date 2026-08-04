@@ -37,7 +37,7 @@
     <!-- HEADER 2: Navigation Bar -->
     <header class="header-main">
         <div class="logo-container">
-            <a href="#">
+            <a href="{% url 'home' %}">
                 <!-- Logo Image integrated with Django static template tag -->
                 <img src="{% static 'Logo/Logo.png' %}" alt="TTT CARE Logo" class="site-logo">
                 <span>TTT CARE</span>
@@ -52,7 +52,7 @@
         </div>
 
         <ul class="nav-links" id="nav-links">
-            <li><a href="#" class="active">Home</a></li>
+            <li><a href="{% url 'home' %}" class="active">Home</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Our Mission</a></li>
             
@@ -83,8 +83,39 @@
             </li>
 
             <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
-            <li><a href="#" id="login-nav-btn" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
-            <li><a href="#" id="register-btn" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+
+            <!-- Dynamic Authentication Section -->
+            {% if request.user.is_authenticated %}
+                <!-- ইউজার লগইন করা থাকলে প্রফাইল ও ড্যাশবোর্ড অপশন দেখাবে -->
+                <li class="dropdown" id="dropdown-profile">
+                    <a href="#" class="dropdown-toggle btn-login-nav" style="display: flex; align-items: center; gap: 6px;">
+                        {% if request.user.userprofile.profile_picture %}
+                            <img src="{{ request.user.userprofile.profile_picture.url }}" alt="Profile" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                            <i class="fa-solid fa-user-circle" style="font-size: 16px;"></i>
+                        {% endif %}
+                        {{ request.user.username }}
+                    </a>
+                    <ul class="dropdown-content">
+                        <!-- প্রোফাইল এডিট পেজের সঠিক ইউআরএল এখানে যুক্ত করা হয়েছে -->
+                        <li><a href="{% url 'edit_profile' %}"><i class="fa-solid fa-id-card"></i> My Profile</a></li>
+                        <li><a href="#"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                        <li>
+                            <form action="{% url 'logout' %}" method="POST" style="margin: 0; display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" style="background: none; border: none; width: 100%; text-align: left; padding: 0; cursor: pointer; color: inherit; font: inherit; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            {% else %}
+                <!-- ইউজার লগইন করা না থাকলে Login এবং Register দেখাবে -->
+                <li><a href="{% url 'login' %}" id="login-nav-btn" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li><a href="{% url 'register' %}" id="register-btn" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+            {% endif %}
+
             <li><a href="#" class="btn-contact">Contact Us</a></li>
         </ul>
     </header>

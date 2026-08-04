@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP - TTT CARE</title>
+</head>
+<body>
+    <div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+        <h2>Verify OTP</h2>
+        <p>Enter the 4-digit OTP sent to your email.</p>
+        
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div style="margin-bottom: 15px;">
+                <label>OTP Code:</label><br>
+                <input type="text" name="otp" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            </div>
+            <button type="submit" style="width: 100%; padding: 10px; background: #0284c7; color: white; border: none; cursor: pointer;">Verify OTP</button>
+        </form>
+    </div>
+</body>
+</html>
