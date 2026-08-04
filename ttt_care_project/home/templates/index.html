@@ -82,11 +82,12 @@
                 </ul>
             </li>
 
+            <!-- Location Button -->
             <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
 
             <!-- Dynamic Authentication Section -->
             {% if request.user.is_authenticated %}
-                <!-- ইউজার লগইন করা থাকলে প্রফাইল ও ড্যাশবোর্ড অপশন দেখাবে -->
+                <!-- ইউজার লগইন করা থাকলে শুধুমাত্র প্রফাইল ও লগআউট অপশন দেখাবে -->
                 <li class="dropdown" id="dropdown-profile">
                     <a href="#" class="dropdown-toggle btn-login-nav" style="display: flex; align-items: center; gap: 6px;">
                         {% if request.user.userprofile.profile_picture %}
@@ -97,9 +98,8 @@
                         {{ request.user.username }}
                     </a>
                     <ul class="dropdown-content">
-                        <!-- প্রোফাইল এডিট পেজের সঠিক ইউআরএল এখানে যুক্ত করা হয়েছে -->
+                        <!-- প্রোফাইল এডিট পেজের সঠিক ইউআরএল এখানে যুক্ত করা হয়েছে -->
                         <li><a href="{% url 'edit_profile' %}"><i class="fa-solid fa-id-card"></i> My Profile</a></li>
-                        <li><a href="#"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
                         <li>
                             <form action="{% url 'logout' %}" method="POST" style="margin: 0; display: inline;">
                                 {% csrf_token %}
