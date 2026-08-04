@@ -1,0 +1,415 @@
+/* ==========================================================================
+   1. CSS Variables & Theme Configuration (Light & Dark Mode)
+   ========================================================================== */
+:root {
+    --primary-color: #0284c7;
+    --primary-dark: #0369a1;
+    --accent-color: #38bdf8;
+    --transition-speed: 0.3s ease;
+}
+
+[data-theme="light"] {
+    --bg-top: #0f172a;
+    --text-top: #f8fafc;
+    --bg-main: #ffffff;
+    --text-main: #334155;
+    --text-hover: #0284c7;
+    --border-color: #e2e8f0;
+    --dropdown-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+    --bg-top: #020617;
+    --text-top: #cbd5e1;
+    --bg-main: #0f172a;
+    --text-main: #f1f5f9;
+    --text-hover: #38bdf8;
+    --border-color: #1e293b;
+    --dropdown-bg: #1e293b;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   2. Global Reset & Typography
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden; /* হরিজন্টাল স্ক্রল রোধ করতে */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   3. HEADER 1: Utility Top Bar & Social Icons
+   ========================================================================== */
+.header-top {
+    background-color: var(--bg-top);
+    color: var(--text-top);
+    padding: 8px 4%;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.header-top-left, .header-top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.header-top span i {
+    color: var(--accent-color);
+    margin-right: 6px;
+}
+
+.header-top a {
+    color: var(--text-top);
+    transition: opacity var(--transition-speed);
+}
+
+.header-top a:hover {
+    opacity: 0.75;
+}
+
+/* Social Media Icons */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 4px;
+}
+
+.social-icons a {
+    color: var(--text-top);
+    background: rgba(255, 255, 255, 0.08);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all var(--transition-speed);
+}
+
+.social-icons a:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. HEADER 2: Main Navigation Bar
+   ========================================================================== */
+.header-main {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4%;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+/* Logo Styling & Sizing */
+.logo-container a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.site-logo {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Navigation Links Container */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-links > li > a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: color var(--transition-speed), background-color var(--transition-speed);
+}
+
+.nav-links > li > a:hover,
+.nav-links > li > a.active {
+    color: var(--text-hover);
+    background-color: rgba(2, 132, 199, 0.08);
+}
+
+/* News & Updates Special Button Style */
+.btn-news {
+    color: var(--primary-color) !important;
+    background-color: rgba(2, 132, 199, 0.08);
+    border: 1px dashed var(--primary-color);
+    border-radius: 6px;
+    transition: all var(--transition-speed) !important;
+}
+
+.btn-news:hover {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    border-style: solid;
+}
+
+/* ==========================================================================
+   5. Dropdown Menus Design
+   ========================================================================== */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: var(--dropdown-bg);
+    min-width: 210px;
+    box-shadow: 0 12px 20px -5px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all var(--transition-speed);
+    z-index: 100;
+}
+
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-content li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.dropdown-content li a i {
+    color: var(--primary-color);
+    width: 16px;
+    text-align: center;
+}
+
+.dropdown-content li a:hover {
+    background-color: rgba(2, 132, 199, 0.1);
+    color: var(--text-hover);
+}
+
+/* ==========================================================================
+   6. Action Buttons & RGB Glow Animation
+   ========================================================================== */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle, .menu-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.menu-toggle {
+    display: none; /* Desktop view-te hide thakbe */
+}
+
+/* RGB Neon Glow Animation Keyframes */
+@keyframes rgbBorderGlow {
+    0% { border-color: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+    20% { border-color: #ff8800; box-shadow: 0 0 10px rgba(255, 136, 0, 0.5); }
+    40% { border-color: #ffff00; box-shadow: 0 0 10px rgba(255, 255, 0, 0.5); }
+    60% { border-color: #00ff00; box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); }
+    80% { border-color: #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+    100% { border-color: #ff00ff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); }
+}
+
+/* Theme Toggle Button RGB Hover Effect */
+.theme-toggle:hover {
+    animation: rgbBorderGlow 1.5s linear infinite;
+    background: transparent !important;
+}
+
+/* Contact Us Button */
+.btn-contact {
+    background-color: var(--primary-color);
+    color: #ffffff !important;
+    border-radius: 6px;
+    padding: 8px 14px !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color var(--transition-speed) !important;
+}
+
+.btn-contact:hover {
+    background-color: var(--primary-dark) !important;
+    animation: rgbBorderGlow 1.5s linear infinite;
+}
+
+/* ==========================================================================
+   7. Responsive Media Queries (All Devices Covered)
+   ========================================================================== */
+
+/* Tablet & Smaller Laptops (<= 1024px) */
+@media (max-width: 1024px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-main);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 20px;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 12px 20px -5px var(--shadow-color);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+    }
+
+    .nav-links.active {
+        max-height: 700px;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links > li > a {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    /* Mobile Dropdown Menu Handling */
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background-color: transparent;
+        padding-left: 15px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: max-height 0.3s ease;
+    }
+
+    .dropdown.open .dropdown-content {
+        max-height: 300px;
+    }
+}
+
+/* Mobile Devices (<= 768px) */
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 20px;
+        gap: 8px;
+    }
+
+    .header-top-left, .header-top-right {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .header-main {
+        padding: 10px 20px;
+    }
+
+    .site-logo {
+        height: 34px;
+    }
+
+    .logo-container a {
+        font-size: 16px;
+    }
+}
+
+/* Extra Small Devices / Small Phones (<= 480px) */
+@media (max-width: 480px) {
+    .header-top {
+        font-size: 11px;
+    }
+
+    .header-top-left, .header-top-right {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .btn-contact {
+        display: none; /* খুব ছোট স্ক্রিনে কন্টাক্ট বাটন হাইড করে জায়গা বাঁচানো হয়েছে, চাইলে রাখতে পারেন */
+    }
+
+    .theme-toggle, .menu-toggle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+}

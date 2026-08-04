@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT CARE | Global Elderly & Clinical Health Services</title>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- External CSS stylesheet link configured for Django static files -->
+    <link rel="stylesheet" href="{% static 'header.css' %}">
+</head>
+<body>
+
+    <!-- HEADER 1: Utility Bar with Address & Social Media Links -->
+    <div class="header-top">
+        <div class="header-top-left">
+            <span><i class="fa-solid fa-location-dot"></i> 123 Healthcare Ave, Suite 400, New York, NY</span>
+            <span><i class="fa-solid fa-shield-halved"></i> US Clinical Grade Healthcare Standard</span>
+            <span><i class="fa-solid fa-phone"></i> <a href="tel:+18000000000">+1 (800) 000-0000</a></span>
+            <span><i class="fa-solid fa-envelope"></i> <a href="mailto:support@tttcare.com">support@tttcare.com</a></span>
+        </div>
+        <div class="header-top-right">
+            <span><i class="fa-solid fa-clock"></i> 24/7 Global Support</span>
+            <!-- Social Media Icons Links -->
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER 2: Navigation Bar -->
+    <header class="header-main">
+        <div class="logo-container">
+            <a href="#">
+                <!-- Logo Image integrated with Django static template tag -->
+                <img src="{% static 'Logo/Logo.png' %}" alt="TTT CARE Logo" class="site-logo">
+                <span>TTT CARE</span>
+            </a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="theme-toggle" id="theme-btn" title="Toggle Theme"><i class="fa-solid fa-palette"></i></button>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Mission</a></li>
+            
+            <!-- Our Services Dropdown -->
+            <li class="dropdown" id="dropdown-services">
+                <a href="#services" class="dropdown-toggle">Our Services <i class="fa-solid fa-chevron-down" style="font-size: 10px; transition: transform 0.3s ease;"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#service-aged"><i class="fa-solid fa-user-nurse"></i> Aged Care</a></li>
+                    <li><a href="#service-disability"><i class="fa-solid fa-wheelchair-move"></i> Disability Support</a></li>
+                    <li><a href="#service-hospital"><i class="fa-solid fa-hospital"></i> Hospital Companion</a></li>
+                    <li><a href="#service-community"><i class="fa-solid fa-hands-holding-child"></i> Community Support</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#">Care Plans</a></li>
+            
+            <!-- News Button added here -->
+            <li><a href="#" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
+            
+            <!-- More Dropdown -->
+            <li class="dropdown" id="dropdown-more">
+                <a href="#" class="dropdown-toggle">More <i class="fa-solid fa-chevron-down" style="font-size: 10px; transition: transform 0.3s ease;"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#"><i class="fa-solid fa-award"></i> Success Stories</a></li>
+                    <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog & Resources</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
+            <li><a href="#" id="login-nav-btn" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+            <li><a href="#" id="register-btn" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+            <li><a href="#" class="btn-contact">Contact Us</a></li>
+        </ul>
+    </header>
+
+    <!-- Main Content Block for Django template inheritance -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- External JavaScript file link configured for Django static files -->
+    <script src="{% static 'header.js' %}"></script>
+</body>
+</html>
