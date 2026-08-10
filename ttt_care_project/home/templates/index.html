@@ -10,7 +10,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- External CSS stylesheet link configured for Django static files -->
-    <link rel="stylesheet" href="{% static 'header.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
 
@@ -53,7 +53,7 @@
 
         <ul class="nav-links" id="nav-links">
             <li><a href="{% url 'home' %}" class="active">Home</a></li>
-            <li><a href="#">About Us</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
             <li><a href="#">Our Mission</a></li>
             
             <!-- Our Services Dropdown -->
@@ -69,16 +69,16 @@
 
             <li><a href="#">Care Plans</a></li>
             
-            <!-- News Button added here -->
-            <li><a href="#" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
+            <!-- News Button linked to 'news' URL path -->
+            <li><a href="{% url 'news' %}" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
             
             <!-- More Dropdown -->
             <li class="dropdown" id="dropdown-more">
                 <a href="#" class="dropdown-toggle">More <i class="fa-solid fa-chevron-down" style="font-size: 10px; transition: transform 0.3s ease;"></i></a>
                 <ul class="dropdown-content">
-                    <li><a href="#"><i class="fa-solid fa-award"></i> Success Stories</a></li>
+                    <li><a href="{% url 'success_stories' %}"><i class="fa-solid fa-award"></i> Success Stories</a></li>
                     <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog & Resources</a></li>
-                    <li><a href="#"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
+                    <li><a href="{% url 'faq' %}"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
                 </ul>
             </li>
 
@@ -87,7 +87,6 @@
 
             <!-- Dynamic Authentication Section -->
             {% if request.user.is_authenticated %}
-                <!-- ইউজার লগইন করা থাকলে শুধুমাত্র প্রফাইল ও লগআউট অপশন দেখাবে -->
                 <li class="dropdown" id="dropdown-profile">
                     <a href="#" class="dropdown-toggle btn-login-nav" style="display: flex; align-items: center; gap: 6px;">
                         {% if request.user.userprofile.profile_picture %}
@@ -98,7 +97,6 @@
                         {{ request.user.username }}
                     </a>
                     <ul class="dropdown-content">
-                        <!-- প্রোফাইল এডিট পেজের সঠিক ইউআরএল এখানে যুক্ত করা হয়েছে -->
                         <li><a href="{% url 'edit_profile' %}"><i class="fa-solid fa-id-card"></i> My Profile</a></li>
                         <li>
                             <form action="{% url 'logout' %}" method="POST" style="margin: 0; display: inline;">
@@ -111,18 +109,74 @@
                     </ul>
                 </li>
             {% else %}
-                <!-- ইউজার লগইন করা না থাকলে Login এবং Register দেখাবে -->
                 <li><a href="{% url 'login' %}" id="login-nav-btn" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
                 <li><a href="{% url 'register' %}" id="register-btn" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a></li>
             {% endif %}
 
-            <li><a href="#" class="btn-contact">Contact Us</a></li>
+            <li><a href="{% url 'contact' %}" class="btn-contact"><i class="fa-solid fa-headset"></i> Contact Us</a></li>
         </ul>
     </header>
 
     <!-- Main Content Block for Django template inheritance -->
     {% block content %}
     {% endblock %}
+
+    <!-- Hero Section with Background Image and Packages -->
+    <section>
+        <!-- Dark Overlay for Text Readability -->
+        <div></div>
+
+        <!-- Top Text Content -->
+        <div>
+            <span>
+                US Clinical Grade Standards
+            </span>
+            <h1>
+                Professional Care & <span>Clinical Excellence</span> at Your Home
+            </h1>
+            <p>
+                Dedicated male caregiving and support services for elderly and sick individuals across Australia. Reliable, certified, and compassionate care tailored to your needs.
+            </p>
+        </div>
+
+        <!-- Bottom Packages Section -->
+        <div>
+            <!-- Package 1: 24 Hours -->
+            <div>
+                <h3>Quick Care Support</h3>
+                <div>⏱️ 24 Hours Service</div>
+                <div>A$360</div>
+                <p>
+                    Includes all basic clinical assistance and caregiver charges (Tax included).
+                </p>
+                <a href="{% url 'checkout' %}?package=Quick Care Support&amount=360">Book 24h Plan</a>
+            </div>
+
+            <!-- Package 2: 72 Hours (3 Days) -->
+            <div>
+                <span>SAVE A$50</span>
+                <h3>Extended Support</h3>
+                <div>⏱️ 3 Days (72 Hours)</div>
+                <div>A$950</div>
+                <p>
+                    Comprehensive daily monitoring and dedicated assistance (Tax included).
+                </p>
+                <a href="{% url 'checkout' %}?package=Extended Support&amount=950">Book 3 Days Plan</a>
+            </div>
+
+            <!-- Package 3: 7 Days -->
+            <div>
+                <span>SAVE A$200</span>
+                <h3>Total Wellness Package</h3>
+                <div>⏱️ 7 Days (1 Week)</div>
+                <div>A$2,100</div>
+                <p>
+                    Full-week premium caregiving with priority emergency response (Tax included).
+                </p>
+                <a href="{% url 'checkout' %}?package=Total Wellness Package&amount=2100">Book 7 Days Plan</a>
+            </div>
+        </div>
+    </section>
 
     <!-- External JavaScript file link configured for Django static files -->
     <script src="{% static 'header.js' %}"></script>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT CARE - Secure Checkout</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stripe JavaScript Library -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .checkout-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+            overflow: hidden;
+            width: 100%;
+        }
+        .checkout-header {
+            background: #0d6efd;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .form-control {
+            height: 48px;
+            padding: 12px 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #0d6efd;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+        .card-logos {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .card-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .badge-visa { background-color: #1a1f71; color: white; }
+        .badge-mc { background-color: #eb001b; color: white; }
+        .badge-amex { background-color: #006fcf; color: white; }
+        
+        .btn-pay {
+            height: 50px;
+            font-weight: 600;
+            border-radius: 8px;
+            background: #0d6efd;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-pay:hover {
+            background: #0b5ed7;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+                <div class="card checkout-card">
+                    <div class="checkout-header">
+                        <h3 class="fw-bold mb-1 fs-4">TTT CARE</h3>
+                        <p class="mb-0 text-white-50 small">Secure Clinical & Care Package Checkout</p>
+                    </div>
+                    
+                    <div class="card-body p-3 p-md-4">
+                        <form id="payment-form">
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold small text-muted">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold small text-muted">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="package_name" class="form-label fw-semibold small text-muted">Selected Package</label>
+                                <input type="text" id="package_name" class="form-control bg-white fw-medium text-dark" readonly>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="amount" class="form-label fw-semibold small text-muted">Amount (AUD)</label>
+                                <input type="text" id="amount" class="form-control bg-white fw-bold text-primary" readonly>
+                            </div>
+
+                            <!-- Card Number with Guaranteed Clean Badges -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="card-number" class="form-label fw-semibold small text-muted mb-0">Card Number</label>
+                                    <div class="card-logos">
+                                        <span class="card-badge badge-visa">VISA</span>
+                                        <span class="card-badge badge-mc">MC</span>
+                                        <span class="card-badge badge-amex">AMEX</span>
+                                    </div>
+                                </div>
+                                <input type="text" id="card-number" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19" required>
+                            </div>
+
+                            <!-- Separate Responsive Inputs for Month, Year & CVC -->
+                            <div class="row">
+                                <div class="col-4 mb-3">
+                                    <label for="card-expiry-month" class="form-label fw-semibold small text-muted">Exp. Month</label>
+                                    <input type="text" id="card-expiry-month" class="form-control text-center px-1" placeholder="MM" maxlength="2" required>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <label for="card-expiry-year" class="form-label fw-semibold small text-muted">Exp. Year</label>
+                                    <input type="text" id="card-expiry-year" class="form-control text-center px-1" placeholder="YY" maxlength="2" required>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <label for="card-cvc" class="form-label fw-semibold small text-muted">CVC Code</label>
+                                    <input type="text" id="card-cvc" class="form-control text-center px-1" placeholder="CVC" maxlength="4" required>
+                                </div>
+                            </div>
+
+                            <div id="card-errors" class="text-danger small mb-3 fw-medium" role="alert"></div>
+
+                            <button id="submit-button" class="btn btn-pay btn-primary w-100 shadow-sm d-flex align-items-center justify-content-center gap-2 mt-2">
+                                <span id="btn-text">Pay Securely Now</span>
+                                <span id="spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const packageName = urlParams.get('package');
+        const packageAmount = urlParams.get('amount');
+
+        if (packageName) {
+            document.getElementById('package_name').value = packageName;
+        } else {
+            document.getElementById('package_name').value = 'Quick Care Support';
+        }
+
+        if (packageAmount) {
+            document.getElementById('amount').value = packageAmount;
+        } else {
+            document.getElementById('amount').value = '360';
+        }
+
+        var stripe = Stripe('your_publishable_key_here'); // আপনার স্ট্রাইপ পাবলিশেবল কি এখানে বসাবেন
+
+        var form = document.getElementById('payment-form');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            var submitBtn = document.getElementById('submit-button');
+            var btnText = document.getElementById('btn-text');
+            var spinner = document.getElementById('spinner');
+
+            submitBtn.disabled = true;
+            btnText.textContent = 'Processing...';
+            spinner.classList.remove('d-none');
+
+            stripe.createToken({
+                number: document.getElementById('card-number').value,
+                exp_month: document.getElementById('card-expiry-month').value,
+                exp_year: document.getElementById('card-expiry-year').value,
+                cvc: document.getElementById('card-cvc').value,
+                name: document.getElementById('name').value
+            }).then(function(result) {
+                if (result.error) {
+                    var errorElement = document.getElementById('card-errors');
+                    errorElement.textContent = result.error.message;
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Pay Securely Now';
+                    spinner.classList.add('d-none');
+                } else {
+                    sendToServer(result.token);
+                }
+            });
+        });
+
+        function sendToServer(token) {
+            fetch('/process-payment/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    token: token.id,
+                    email: document.getElementById('email').value,
+                    name: document.getElementById('name').value,
+                    amount: document.getElementById('amount').value,
+                    package_name: document.getElementById('package_name').value
+                })
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.status === 'success') {
+                      alert('Payment Successful! Invoice has been sent to your email.');
+                      window.location.href = '/';
+                  } else {
+                      alert('Error: ' + data.message);
+                      var submitBtn = document.getElementById('submit-button');
+                      var btnText = document.getElementById('btn-text');
+                      var spinner = document.getElementById('spinner');
+                      submitBtn.disabled = false;
+                      btnText.textContent = 'Pay Securely Now';
+                      spinner.classList.add('d-none');
+                  }
+              }).catch(error => {
+                  alert('An error occurred. Please try again.');
+                  var submitBtn = document.getElementById('submit-button');
+                  var btnText = document.getElementById('btn-text');
+                  var spinner = document.getElementById('spinner');
+                  submitBtn.disabled = false;
+                  btnText.textContent = 'Pay Securely Now';
+                  spinner.classList.add('d-none');
+              });
+        }
+    </script>
+</body>
+</html>

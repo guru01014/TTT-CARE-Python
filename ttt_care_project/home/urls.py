@@ -15,6 +15,13 @@ urlpatterns = [
     path('verify-reset-otp/', views.verify_reset_otp_view, name='verify_reset_otp'),
     path('reset-new-password/', views.reset_new_password_view, name='reset_new_password'),
     path('edit-profile/', views.edit_profile_view, name='edit_profile'),
+    path('process-payment/', views.process_payment, name='process_payment'),
+    path('checkout/', views.checkout_view, name='checkout'),
+    path('about/', views.about_view, name='about'),
+    path('news/', views.news_view, name='news'),
+    path('contact/', views.contact_view, name='contact'),
+    path('success-stories/', views.success_stories_view, name='success_stories'),
+    path('faq/', views.faq_view, name='faq'),
 ]
 
 if settings.DEBUG:

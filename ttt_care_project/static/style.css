@@ -44,7 +44,7 @@ body {
     background-color: var(--bg-main);
     color: var(--text-main);
     transition: background-color var(--transition-speed), color var(--transition-speed);
-    overflow-x: hidden; /* হরিজন্টাল স্ক্রল রোধ করতে */
+    overflow-x: hidden;
 }
 
 a {
@@ -251,7 +251,6 @@ ul {
     color: var(--text-hover);
 }
 
-/* Profile Dropdown Specific Alignment (Right Side Safety if needed) */
 #dropdown-profile .dropdown-content {
     left: auto;
     right: 0;
@@ -282,10 +281,9 @@ ul {
 }
 
 .menu-toggle {
-    display: none; /* Desktop view-te hide thakbe */
+    display: none;
 }
 
-/* RGB Neon Glow Animation Keyframes */
 @keyframes rgbBorderGlow {
     0% { border-color: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
     20% { border-color: #ff8800; box-shadow: 0 0 10px rgba(255, 136, 0, 0.5); }
@@ -295,13 +293,11 @@ ul {
     100% { border-color: #ff00ff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); }
 }
 
-/* Theme Toggle Button RGB Hover Effect */
 .theme-toggle:hover {
     animation: rgbBorderGlow 1.5s linear infinite;
     background: transparent !important;
 }
 
-/* Contact Us Button */
 .btn-contact {
     background-color: var(--primary-color);
     color: #ffffff !important;
@@ -318,10 +314,8 @@ ul {
 }
 
 /* ==========================================================================
-    7. Responsive Media Queries (All Devices Covered)
+    7. Responsive Media Queries
     ========================================================================== */
-
-/* Tablet & Smaller Laptops (<= 1024px) */
 @media (max-width: 1024px) {
     .menu-toggle {
         display: flex;
@@ -359,7 +353,6 @@ ul {
         padding: 10px 12px;
     }
 
-    /* Mobile Dropdown & Profile Menu Handling */
     .dropdown-content {
         position: static;
         box-shadow: none;
@@ -384,7 +377,6 @@ ul {
     }
 }
 
-/* Mobile Devices (<= 768px) */
 @media (max-width: 768px) {
     .header-top {
         flex-direction: column;
@@ -412,7 +404,6 @@ ul {
     }
 }
 
-/* Extra Small Devices / Small Phones (<= 480px) */
 @media (max-width: 480px) {
     .header-top {
         font-size: 11px;
@@ -424,12 +415,261 @@ ul {
     }
 
     .btn-contact {
-        display: none; /* খুব ছোট স্ক্রিনে কন্টাক্ট বাটন হাইড করে জায়গা বাঁচানো হয়েছে */
+        display: none;
     }
 
     .theme-toggle, .menu-toggle {
         width: 32px;
         height: 32px;
         font-size: 12px;
+    }
+}
+
+/* ==========================================
+   Hero Section & Packages Styling (Django Static Fixed)
+   ========================================== */
+
+section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    /* Django static ফোল্ডার অনুযায়ী ব্যাকগ্রাউন্ড ইমেজের পাথ ঠিক করা হয়েছে */
+    background: url('/static/background%20Pic/1.jpg') no-repeat center center / cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(40px, 8vh, 80px) clamp(15px, 5vw, 60px) clamp(40px, 6vh, 60px);
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Dark Overlay */
+section > div:nth-child(1) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(11, 37, 69, 0.35) 0%, rgba(11, 37, 69, 0.7) 100%);
+    z-index: 1;
+}
+
+/* Top Text Content */
+section > div:nth-child(2) {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: clamp(30px, 5vh, 50px);
+}
+
+section > div:nth-child(2) span {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #00d2ff;
+    padding: clamp(6px, 1.5vw, 8px) clamp(14px, 3vw, 18px);
+    border-radius: 50px;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: clamp(15px, 3vh, 20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+section > div:nth-child(2) h1 {
+    font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: clamp(12px, 2.5vh, 20px);
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+section > div:nth-child(2) h1 span {
+    background: none;
+    backdrop-filter: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #38ef7d;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    box-shadow: none;
+}
+
+section > div:nth-child(2) p {
+    font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 650px;
+    margin: 0 auto;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Bottom Packages Grid Section */
+section > div:nth-child(3) {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.5vw, 30px);
+    width: 100%;
+    max-width: 1200px;
+    margin-top: auto;
+}
+
+section > div:nth-child(3) > div {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    padding: clamp(25px, 4vw, 35px) clamp(20px, 3vw, 25px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+section > div:nth-child(3) > div:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+section > div:nth-child(3) > div > span {
+    position: absolute;
+    top: -12px;
+    right: 25px;
+    background: rgba(255, 65, 108, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(255, 65, 108, 0.4);
+}
+
+section > div:nth-child(3) > div h3 {
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+section > div:nth-child(3) > div > div:nth-of-type(1) {
+    font-size: clamp(0.85rem, 1.5vw, 0.9rem);
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+section > div:nth-child(3) > div > div:nth-of-type(2) {
+    font-size: clamp(1.8rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: #38ef7d;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(56, 239, 125, 0.3);
+}
+
+section > div:nth-child(3) > div p {
+    font-size: clamp(0.88rem, 1.5vw, 0.92rem);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+section > div:nth-child(3) > div a {
+    display: block;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    text-align: center;
+    padding: clamp(10px, 2vw, 12px) 20px;
+    border-radius: 10px;
+    font-size: clamp(0.9rem, 1.5vw, 0.95rem);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s` ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+section > div:nth-child(3) > div a:hover {
+    background: #ffffff;
+    color: #0b2545;
+    border-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive Media Queries for Section */
+@media (max-width: 1024px) {
+    section > div:nth-child(3) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    section > div:nth-child(3) > div:nth-child(3) {
+        grid-column: span 2;
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        min-height: auto;
+        justify-content: flex-start;
+        gap: 40px;
+    }
+    
+    section > div:nth-child(3) {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    section > div:nth-child(3) > div:nth-child(3) {
+        grid-column: span 1;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    section {
+        padding: 40px 12px 30px;
+    }
+
+    section > div:nth-child(2) h1 {
+        font-size: 1.6rem;
+    }
+
+    section > div:nth-child(3) > div {
+        padding: 25px 18px;
     }
 }

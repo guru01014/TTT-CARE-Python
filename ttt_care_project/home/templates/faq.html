@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT CARE | Frequently Asked Questions</title>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="background: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0;">
+
+    <div class="faq-container" style="max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%;">
+        
+        <!-- Page Header -->
+        <div class="brand-header" style="text-align: center; margin-bottom: 32px;">
+            <h1 style="font-size: clamp(22px, 4vw, 34px); font-weight: 700; color: #0f172a;">
+                Frequently Asked <span style="color: #2563eb;">Questions</span>
+            </h1>
+            <p style="color: #64748b; font-size: clamp(13px, 1.8vw, 16px); margin-top: 6px;">
+                Find answers to common questions about TTT CARE services, bookings, and support.
+            </p>
+        </div>
+
+        <!-- Main Grid Section (Video & AI Assistant) -->
+        <div class="main-wrapper" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: stretch;">
+            
+            <!-- 1. Video Player Section -->
+            <div class="video-card" style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div class="card-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <i class="fa-solid fa-circle-play" style="font-size: 20px; color: #2563eb; background: #eff6ff; padding: 10px; border-radius: 12px;"></i>
+                        <h2 style="font-size: 18px; font-weight: 600; margin: 0;">Featured FAQ Video</h2>
+                    </div>
+                    <div class="video-wrapper" style="width: 100%; border-radius: 14px; overflow: hidden; background: #000; position: relative; aspect-ratio: 16 / 9;">
+                        <video controls preload="auto" style="width: 100%; height: 100%; display: block; object-fit: cover;">
+                            <source src="{% static 'video.mp4' %}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                <p class="video-info" style="margin-top: 16px; font-size: 14px; color: #64748b; line-height: 1.5;">
+                    <i class="fa-solid fa-circle-info" style="margin-right: 5px;"></i>
+                    Watch this guide to understand more about our caregiving procedures and frequently asked clinical questions.
+                </p>
+            </div>
+
+            <!-- 2. AI Assistant Section -->
+            <div class="chat-card" style="background: #ffffff; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 100%; min-height: 450px; max-height: 580px; overflow: hidden;">
+                <div class="chat-header" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 18px; display: flex; align-items: center; gap: 12px;">
+                    <div class="avatar" style="width: 42px; height: 42px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="chat-header-info">
+                        <h3 style="font-size: 16px; font-weight: 600; margin: 0;">TTT CARE AI Assistant</h3>
+                        <p style="font-size: 12px; opacity: 0.85; display: flex; align-items: center; gap: 5px; margin: 0;">
+                            <span class="online-dot" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block;"></span> Active & ready to help
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc;">
+                    <div class="message ai" style="max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; background: #ffffff; color: #0f172a; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0;">
+                        Hello! 👋 Welcome to TTT CARE FAQ. How can I assist you today with our services or caregiver bookings?
+                    </div>
+                </div>
+
+                <div class="chat-input-area" style="padding: 16px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px;">
+                    <input type="text" id="userInput" placeholder="Ask a question..." onkeypress="handleKeyPress(event)" style="flex: 1; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 25px; outline: none; font-size: 14px; background: #f8fafc;">
+                    <button onclick="sendMessage()" style="background: #2563eb; color: white; border: none; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); flex-shrink: 0;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript AI Engine -->
+    <script>
+        const tttCareDatabase = [
+            {
+                keywords: ["hi", "hello", "hey", "greetings"],
+                answer: "Hello! How can I assist you with TTT CARE services today?"
+            },
+            {
+                keywords: ["what is", "about", "ttt care", "who"],
+                answer: "TTT CARE is committed to providing trusted healthcare, compassionate home assistance, emergency support, and community welfare services."
+            },
+            {
+                keywords: ["service", "offer", "provide", "care"],
+                answer: "We offer elderly care, home assistance, emergency support, disability care, and community welfare services."
+            },
+            {
+                keywords: ["book", "caregiver", "hire", "appointment"],
+                answer: "You can book a caregiver by visiting our website's booking section."
+            },
+            {
+                keywords: ["emergency", "urgent", "help", "24/7", "phone", "call"],
+                answer: "For immediate 24/7 emergency support, please call us at +61 415 775 163."
+            },
+            {
+                keywords: ["contact", "email", "location", "address"],
+                answer: "You can email us at support@tttcare.com or visit our office at Melbourne, Victoria (VIC), Australia."
+            }
+        ];
+
+        const chatMessages = document.getElementById("chatMessages");
+        const userInput = document.getElementById("userInput");
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            appendMessage(text, "user");
+            userInput.value = "";
+
+            setTimeout(() => {
+                const response = findAnswer(text);
+                appendMessage(response, "ai");
+            }, 400);
+        }
+
+        function appendMessage(text, sender) {
+            const messageElement = document.createElement("div");
+            
+            if (sender === 'user') {
+                messageElement.style.cssText = "max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; align-self: flex-end; background: #2563eb; color: white; border-bottom-right-radius: 4px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); word-break: break-word;";
+            } else {
+                messageElement.style.cssText = "max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; align-self: flex-start; background: #ffffff; color: #0f172a; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; word-break: break-word;";
+            }
+
+            messageElement.innerText = text;
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        function findAnswer(input) {
+            const lower = input.toLowerCase();
+            let bestMatch = null;
+            let highestScore = 0;
+
+            tttCareDatabase.forEach(item => {
+                let score = 0;
+                item.keywords.forEach(kw => {
+                    if (lower.includes(kw)) score++;
+                });
+
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = item.answer;
+                }
+            });
+
+            if (highestScore > 0 && bestMatch) {
+                return bestMatch;
+            } else {
+                return "Thank you for asking! For specific inquiries, feel free to ask about our care services, booking, or emergency support.";
+            }
+        }
+    </script>
+</body>
+</html>

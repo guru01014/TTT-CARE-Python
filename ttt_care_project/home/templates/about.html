@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - TTT CARE</title>
+  <style>
+    /* ==========================================
+        1. Global Styles & Variables
+        ========================================== */
+    :root {
+      --primary-color: #0d9488;
+      --primary-hover: #0f766e;
+      --secondary-color: #0284c7;
+      --dark-text: #1f2937;
+      --light-gray: #f8fafc;
+      --border-color: #e2e8f0;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      --transition: all 0.3s ease-in-out;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .about-page-wrapper {
+      background-color: #ffffff;
+      color: var(--dark-text);
+      line-height: 1.6;
+      width: 100%;
+    }
+
+    .about-page-wrapper .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* ==========================================
+        2. Section Header
+        ========================================== */
+    .about-page-wrapper .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .about-page-wrapper .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background-color: #ccfbf1;
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .about-page-wrapper .section-header h2 {
+      font-size: 36px;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .about-page-wrapper .section-header p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    /* ==========================================
+        3. Main Grid (Who We Are)
+        ========================================== */
+    .about-page-wrapper .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .about-page-wrapper .about-content h3 {
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .about-page-wrapper .about-content p {
+      color: #475569;
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .about-page-wrapper .stats-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .about-page-wrapper .stat-box {
+      background-color: var(--light-gray);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .about-page-wrapper .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .about-page-wrapper .stat-label {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .about-page-wrapper .about-image {
+      position: relative;
+    }
+
+    .about-page-wrapper .about-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* ==========================================
+        4. Mission & Vision Cards
+        ========================================== */
+    .about-page-wrapper .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 70px;
+    }
+
+    .about-page-wrapper .info-card {
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    .about-page-wrapper .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-color);
+    }
+
+    .about-page-wrapper .card-icon {
+      width: 50px;
+      height: 50px;
+      background-color: #e0f2fe;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .about-page-wrapper .info-card h4 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .about-page-wrapper .info-card p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* ==========================================
+        5. Tabs Section (Values & Details)
+        ========================================== */
+    .about-page-wrapper .tab-section {
+      background-color: var(--light-gray);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .about-page-wrapper .tab-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .about-page-wrapper .tab-btn {
+      padding: 10px 24px;
+      border: none;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .about-page-wrapper .tab-btn.active, 
+    .about-page-wrapper .tab-btn:hover {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+    }
+
+    .about-page-wrapper .tab-content {
+      display: none;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .about-page-wrapper .tab-content.active {
+      display: block;
+    }
+
+    .about-page-wrapper .tab-content h4 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .about-page-wrapper .tab-content p {
+      color: #475569;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+        6. Responsive Design
+        ========================================== */
+    @media (max-width: 768px) {
+      .about-page-wrapper .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-page-wrapper .section-header h2 {
+        font-size: 28px;
+      }
+      .about-page-wrapper .container {
+        padding: 40px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="about-page-wrapper">
+    <section class="container">
+      
+      <!-- Header -->
+      <div class="section-header">
+        <span class="badge">About TTT CARE</span>
+        <h2>Compassionate Care for Every Individual</h2>
+        <p>We are dedicated to building a healthier community through professional healthcare, disability assistance, and senior support.</p>
+      </div>
+
+      <!-- Main Section -->
+      <div class="about-grid">
+        <div class="about-content">
+          <h3>Dedicated to Elevating Healthcare & Support</h3>
+          <p>At TTT CARE, we believe every individual deserves dignity, affection, and high-quality care. Based in Victoria, Australia, we specialize in personalized care plans for elderly people, individuals with disabilities, and vulnerable families.</p>
+          <p>Our professional team works around the clock to deliver home healthcare, mobility assistance, and emergency care services with respect and empathy.</p>
+          
+          <div class="stats-container">
+            <div class="stat-box">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Support Available</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Dedicated Care</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800" alt="Caregiver assisting senior person" />
+        </div>
+      </div>
+
+      <!-- Mission & Vision Cards -->
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-icon">🎯</div>
+          <h4>Our Mission</h4>
+          <p>To deliver accessible, reliable, and compassionate care tailored to each individual's needs, promoting independence and well-being.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-icon">👁️</div>
+          <h4>Our Vision</h4>
+          <p>To lead as a trusted community healthcare partner where senior citizens and individuals with disabilities thrive with full dignity.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-icon">❤️</div>
+          <h4>Core Values</h4>
+          <p>Built on compassion, respect, honesty, and professional excellence in every service we extend to our community.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Tabs -->
+      <div class="tab-section">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="openTab(event, 'tab1')">Compassion</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab2')">Dignity & Respect</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab3')">Trust & Integrity</button>
+        </div>
+
+        <div id="tab1" class="tab-content active">
+          <h4>Heartfelt Service</h4>
+          <p>We serve with empathy and kindness, building meaningful connections with those we assist to make every day brighter.</p>
+        </div>
+
+        <div id="tab2" class="tab-content">
+          <h4>Empowering Independence</h4>
+          <p>Every decision we make respects the individual's choice and privacy, fostering independence and personal growth.</p>
+        </div>
+
+        <div id="tab3" class="tab-content">
+          <h4>Professional Standards</h4>
+          <p>Our qualified healthcare workers adherence to strict safety standards, delivering peace of mind for families.</p>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function openTab(evt, tabName) {
+      // 1. Hide all tab content
+      const tabContents = document.querySelectorAll('.about-page-wrapper .tab-content');
+      tabContents.forEach(content => content.classList.remove('active'));
+
+      // 2. Remove "active" class from all tab buttons
+      const tabButtons = document.querySelectorAll('.about-page-wrapper .tab-btn');
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+
+      // 3. Show current tab and add active class
+      document.getElementById(tabName).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>
