@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT CARE - Care Plans & Future Robotic Assistance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            color: #64748b;
+        }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .plan-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+        }
+        .plan-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .plan-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .plan-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .plan-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 16px;
+        }
+        .plan-features {
+            list-style: none;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        .plan-features li {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .plan-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+            width: max-content;
+        }
+        .badge-future {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #1e293b;
+        }
+        .btn-future {
+            background: #7c3aed;
+        }
+        .btn-future:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Our Care Plans</h1>
+            <p>Tailored professional care services combined with cutting-edge future technology.</p>
+        </div>
+
+        <div class="plans-grid">
+            <!-- Plan 1 -->
+            <div class="plan-card">
+                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80" alt="Standard Care" class="plan-img">
+                <div class="plan-content">
+                    <span class="badge">Standard</span>
+                    <h3 class="plan-title">24-Hour Support</h3>
+                    <div class="plan-price">A$350</div>
+                    <ul class="plan-features">
+                        <li>Basic clinical assistance</li>
+                        <li>Daily health vitals check</li>
+                        <li>Dedicated care specialist</li>
+                    </ul>
+                    <a href="#" class="btn">Book 24h Plan</a>
+                </div>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="plan-card">
+                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80" alt="Extended Support" class="plan-img">
+                <div class="plan-content">
+                    <span class="badge">Popular</span>
+                    <h3 class="plan-title">Extended Support (3 Days)</h3>
+                    <div class="plan-price">A$950</div>
+                    <ul class="plan-features">
+                        <li>Comprehensive daily monitoring</li>
+                        <li>Dedicated assistance & medicine tracking</li>
+                        <li>Tax included</li>
+                    </ul>
+                    <a href="#" class="btn">Book 3 Days Plan</a>
+                </div>
+            </div>
+
+            <!-- Plan 3 (Future Robotic Business Integration) -->
+            <div class="plan-card" style="border: 2px solid #7c3aed;">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" alt="Robotic Care" class="plan-img">
+                <div class="plan-content">
+                    <span class="badge badge-future">🚀 Coming Soon</span>
+                    <h3 class="plan-title">Robotic & AI Smart Care</h3>
+                    <div class="plan-price" style="color: #7c3aed;">A$2,450</div>
+                    <ul class="plan-features">
+                        <li>AI-powered health monitoring sensors</li>
+                        <li>Automated medication dispenser</li>
+                        <li>24/7 Robotic telepresence support</li>
+                        <li>Next-gen smart home health integration</li>
+                    </ul>
+                    <a href="#" class="btn btn-future">Join Waitlist</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

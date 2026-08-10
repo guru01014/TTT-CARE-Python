@@ -54,7 +54,7 @@
         <ul class="nav-links" id="nav-links">
             <li><a href="{% url 'home' %}" class="active">Home</a></li>
             <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#">Our Mission</a></li>
+            <li><a href="{% url 'our_mission' %}">Our Mission</a></li>
             
             <!-- Our Services Dropdown -->
             <li class="dropdown" id="dropdown-services">
@@ -67,7 +67,7 @@
                 </ul>
             </li>
 
-            <li><a href="#">Care Plans</a></li>
+            <li><a href="{% url 'care_plans' %}">Care Plans</a></li>
             
             <!-- News Button linked to 'news' URL path -->
             <li><a href="{% url 'news' %}" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>

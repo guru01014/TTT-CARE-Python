@@ -22,6 +22,8 @@ urlpatterns = [
     path('contact/', views.contact_view, name='contact'),
     path('success-stories/', views.success_stories_view, name='success_stories'),
     path('faq/', views.faq_view, name='faq'),
+    path('care-plans/', views.care_plans_view, name='care_plans'),
+    path('our-mission/', views.our_mission_view, name='our_mission'),
 ]
 
 if settings.DEBUG:

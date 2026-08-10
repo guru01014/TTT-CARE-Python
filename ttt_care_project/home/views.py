@@ -318,3 +318,9 @@ def success_stories_view(request):
 
 def faq_view(request):
     return render(request, 'faq.html')
+
+def care_plans_view(request):
+    return render(request, 'care_plans.html')
+
+def our_mission_view(request):
+    return render(request, 'our_mission.html')
