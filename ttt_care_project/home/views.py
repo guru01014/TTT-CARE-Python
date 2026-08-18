@@ -324,3 +324,6 @@ def care_plans_view(request):
 
 def our_mission_view(request):
     return render(request, 'our_mission.html')
+  
+def aged_care_view(request):
+    return render(request, 'aged_care.html')

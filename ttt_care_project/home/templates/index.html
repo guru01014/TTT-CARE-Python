@@ -9,22 +9,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- External CSS stylesheet link configured for Django static files -->
+    <!-- External CSS stylesheet -->
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
 
-    <!-- HEADER 1: Utility Bar with Address & Social Media Links -->
+    <!-- HEADER 1: Utility Bar -->
     <div class="header-top">
         <div class="header-top-left">
             <span><i class="fa-solid fa-location-dot"></i> Melbourne, Victoria (VIC), Australia</span>
             <span><i class="fa-solid fa-shield-halved"></i> International Caregiving & Clinical Standards</span>
-            <span><i class="fa-solid fa-phone"></i> <a href="tel:+18000000000">+61 415 775 163</a></span>
+            <span><i class="fa-solid fa-phone"></i> <a href="tel:+61415775163">+61 415 775 163</a></span>
             <span><i class="fa-solid fa-envelope"></i> <a href="mailto:support@tttcare.com">support@tttcare.com</a></span>
         </div>
         <div class="header-top-right">
             <span><i class="fa-solid fa-clock"></i> 24/7 Global Support</span>
-            <!-- Social Media Icons Links -->
             <div class="social-icons">
                 <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                 <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -34,11 +33,10 @@
         </div>
     </div>
 
-    <!-- HEADER 2: Navigation Bar -->
+    <!-- HEADER 2: Main Navigation Bar -->
     <header class="header-main">
         <div class="logo-container">
             <a href="{% url 'home' %}">
-                <!-- Logo Image integrated with Django static template tag -->
                 <img src="{% static 'Logo/Logo.png' %}" alt="TTT CARE Logo" class="site-logo">
                 <span>TTT CARE</span>
             </a>
@@ -56,52 +54,92 @@
             <li><a href="{% url 'about' %}">About Us</a></li>
             <li><a href="{% url 'our_mission' %}">Our Mission</a></li>
             
-            <!-- Our Services Dropdown -->
-            <li class="dropdown" id="dropdown-services">
-                <a href="#services" class="dropdown-toggle">Our Services <i class="fa-solid fa-chevron-down" style="font-size: 10px; transition: transform 0.3s ease;"></i></a>
-                <ul class="dropdown-content">
-                    <li><a href="#service-aged"><i class="fa-solid fa-user-nurse"></i> Aged Care</a></li>
-                    <li><a href="#service-disability"><i class="fa-solid fa-wheelchair-move"></i> Disability Support</a></li>
-                    <li><a href="#service-hospital"><i class="fa-solid fa-hospital"></i> Hospital Companion</a></li>
-                    <li><a href="#service-community"><i class="fa-solid fa-hands-holding-child"></i> Community Support</a></li>
-                </ul>
+            <!-- MEGA DROPDOWN: OUR SERVICES (3 MAIN CATEGORIES) -->
+            <li class="dropdown mega-dropdown" id="dropdown-services">
+                <button type="button" class="dropdown-btn">
+                    Our Services <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                </button>
+
+                <div class="dropdown-content mega-dropdown-menu">
+                    <div class="mega-dropdown-grid">
+                        
+                        <!-- Category 1: Clinical & Nursing Care -->
+                        <div class="service-category">
+                            <div class="category-header">
+                                <i class="fa-solid fa-user-nurse cat-icon"></i>
+                                <h4>Clinical & Nursing Care</h4>
+                            </div>
+                            <ul class="category-links">
+                                <li><a href="{% url 'aged_care' %}"><i class="fa-solid fa-hand-holding-medical"></i> Aged & Elderly Care</a></li>
+                                <li><a href="#service-nursing"><i class="fa-solid fa-stethoscope"></i> Skilled Nursing Support</a></li>
+                                <li><a href="#service-post-op"><i class="fa-solid fa-notes-medical"></i> Post-Surgery Recovery</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Category 2: Specialized Support Services -->
+                        <div class="service-category">
+                            <div class="category-header">
+                                <i class="fa-solid fa-wheelchair-move cat-icon"></i>
+                                <h4>Specialized Support</h4>
+                            </div>
+                            <ul class="category-links">
+                                <li><a href="#service-disability"><i class="fa-solid fa-person-walking-with-cane"></i> Disability Support (NDIS)</a></li>
+                                <li><a href="#service-dementia"><i class="fa-solid fa-brain"></i> Dementia & Memory Care</a></li>
+                                <li><a href="#service-hospital"><i class="fa-solid fa-hospital-user"></i> Hospital Companion</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Category 3: Community & Emergency Support -->
+                        <div class="service-category">
+                            <div class="category-header">
+                                <i class="fa-solid fa-hands-holding-child cat-icon"></i>
+                                <h4>Community & Emergency</h4>
+                            </div>
+                            <ul class="category-links">
+                                <li><a href="#service-community"><i class="fa-solid fa-house-chimney-medical"></i> In-Home Community Care</a></li>
+                                <li><a href="#service-respite"><i class="fa-solid fa-bed-pulse"></i> Respite Care for Families</a></li>
+                                <li><a href="#service-emergency"><i class="fa-solid fa-truck-medical"></i> 24/7 Emergency Support</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
             </li>
 
             <li><a href="{% url 'care_plans' %}">Care Plans</a></li>
-            
-            <!-- News Button linked to 'news' URL path -->
             <li><a href="{% url 'news' %}" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
             
-            <!-- More Dropdown -->
+            <!-- MORE DROPDOWN -->
             <li class="dropdown" id="dropdown-more">
-                <a href="#" class="dropdown-toggle">More <i class="fa-solid fa-chevron-down" style="font-size: 10px; transition: transform 0.3s ease;"></i></a>
-                <ul class="dropdown-content">
+                <button type="button" class="dropdown-btn">
+                    More <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                </button>
+                <ul class="dropdown-content simple-dropdown">
                     <li><a href="{% url 'success_stories' %}"><i class="fa-solid fa-award"></i> Success Stories</a></li>
                     <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog & Resources</a></li>
                     <li><a href="{% url 'faq' %}"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
                 </ul>
             </li>
 
-            <!-- Location Button -->
             <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
 
-            <!-- Dynamic Authentication Section -->
+            <!-- Authentication Section -->
             {% if request.user.is_authenticated %}
                 <li class="dropdown" id="dropdown-profile">
-                    <a href="#" class="dropdown-toggle btn-login-nav" style="display: flex; align-items: center; gap: 6px;">
+                    <button type="button" class="dropdown-btn btn-login-nav">
                         {% if request.user.userprofile.profile_picture %}
                             <img src="{{ request.user.userprofile.profile_picture.url }}" alt="Profile" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
                         {% else %}
-                            <i class="fa-solid fa-user-circle" style="font-size: 16px;"></i>
+                            <i class="fa-solid fa-user-circle"></i>
                         {% endif %}
                         {{ request.user.username }}
-                    </a>
-                    <ul class="dropdown-content">
+                    </button>
+                    <ul class="dropdown-content simple-dropdown">
                         <li><a href="{% url 'edit_profile' %}"><i class="fa-solid fa-id-card"></i> My Profile</a></li>
                         <li>
-                            <form action="{% url 'logout' %}" method="POST" style="margin: 0; display: inline;">
+                            <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
                                 {% csrf_token %}
-                                <button type="submit" style="background: none; border: none; width: 100%; text-align: left; padding: 0; cursor: pointer; color: inherit; font: inherit; display: flex; align-items: center; gap: 8px;">
+                                <button type="submit" class="logout-btn">
                                     <i class="fa-solid fa-right-from-bracket"></i> Logout
                                 </button>
                             </form>
@@ -117,68 +155,49 @@
         </ul>
     </header>
 
-    <!-- Main Content Block for Django template inheritance -->
     {% block content %}
     {% endblock %}
 
-    <!-- Hero Section with Background Image and Packages -->
-    <section>
-        <!-- Dark Overlay for Text Readability -->
-        <div></div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
 
-        <!-- Top Text Content -->
-        <div>
-            <span>
-                US Clinical Grade Standards
-            </span>
-            <h1>
-                Professional Care & <span>Clinical Excellence</span> at Your Home
-            </h1>
-            <p>
-                Dedicated male caregiving and support services for elderly and sick individuals across Australia. Reliable, certified, and compassionate care tailored to your needs.
-            </p>
+        <div class="hero-text">
+            <span class="badge">US Clinical Grade Standards</span>
+            <h1>Professional Care & <span>Clinical Excellence</span> at Your Home</h1>
+            <p>Dedicated male caregiving and support services for elderly and sick individuals across Australia. Reliable, certified, and compassionate care tailored to your needs.</p>
         </div>
 
-        <!-- Bottom Packages Section -->
-        <div>
-            <!-- Package 1: 24 Hours -->
-            <div>
+        <div class="packages-container">
+            <div class="package-card">
                 <h3>Quick Care Support</h3>
-                <div>⏱️ 24 Hours Service</div>
-                <div>A$360</div>
-                <p>
-                    Includes all basic clinical assistance and caregiver charges (Tax included).
-                </p>
-                <a href="{% url 'checkout' %}?package=Quick Care Support&amount=360">Book 24h Plan</a>
+                <div class="duration">⏱️ 24 Hours Service</div>
+                <div class="price">A$360</div>
+                <p>Includes all basic clinical assistance and caregiver charges (Tax included).</p>
+                <a href="{% url 'checkout' %}?package=Quick Care Support&amount=360" class="btn-plan">Book 24h Plan</a>
             </div>
 
-            <!-- Package 2: 72 Hours (3 Days) -->
-            <div>
-                <span>SAVE A$50</span>
+            <div class="package-card highlight">
+                <span class="save-tag">SAVE A$50</span>
                 <h3>Extended Support</h3>
-                <div>⏱️ 3 Days (72 Hours)</div>
-                <div>A$950</div>
-                <p>
-                    Comprehensive daily monitoring and dedicated assistance (Tax included).
-                </p>
-                <a href="{% url 'checkout' %}?package=Extended Support&amount=950">Book 3 Days Plan</a>
+                <div class="duration">⏱️ 3 Days (72 Hours)</div>
+                <div class="price">A$950</div>
+                <p>Comprehensive daily monitoring and dedicated assistance (Tax included).</p>
+                <a href="{% url 'checkout' %}?package=Extended Support&amount=950" class="btn-plan">Book 3 Days Plan</a>
             </div>
 
-            <!-- Package 3: 7 Days -->
-            <div>
-                <span>SAVE A$200</span>
+            <div class="package-card">
+                <span class="save-tag">SAVE A$200</span>
                 <h3>Total Wellness Package</h3>
-                <div>⏱️ 7 Days (1 Week)</div>
-                <div>A$2,100</div>
-                <p>
-                    Full-week premium caregiving with priority emergency response (Tax included).
-                </p>
-                <a href="{% url 'checkout' %}?package=Total Wellness Package&amount=2100">Book 7 Days Plan</a>
+                <div class="duration">⏱️ 7 Days (1 Week)</div>
+                <div class="price">A$2,100</div>
+                <p>Full-week premium caregiving with priority emergency response (Tax included).</p>
+                <a href="{% url 'checkout' %}?package=Total Wellness Package&amount=2100" class="btn-plan">Book 7 Days Plan</a>
             </div>
         </div>
     </section>
 
-    <!-- External JavaScript file link configured for Django static files -->
     <script src="{% static 'header.js' %}"></script>
+    
 </body>
 </html>
