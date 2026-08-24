@@ -54,16 +54,13 @@
             <li><a href="{% url 'about' %}">About Us</a></li>
             <li><a href="{% url 'our_mission' %}">Our Mission</a></li>
             
-            <!-- MEGA DROPDOWN: OUR SERVICES (3 MAIN CATEGORIES) -->
+            <!-- MEGA DROPDOWN: OUR SERVICES -->
             <li class="dropdown mega-dropdown" id="dropdown-services">
                 <button type="button" class="dropdown-btn">
                     Our Services <i class="fa-solid fa-chevron-down icon-arrow"></i>
                 </button>
-
                 <div class="dropdown-content mega-dropdown-menu">
                     <div class="mega-dropdown-grid">
-                        
-                        <!-- Category 1: Clinical & Nursing Care -->
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-user-nurse cat-icon"></i>
@@ -75,8 +72,6 @@
                                 <li><a href="#service-post-op"><i class="fa-solid fa-notes-medical"></i> Post-Surgery Recovery</a></li>
                             </ul>
                         </div>
-
-                        <!-- Category 2: Specialized Support Services -->
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-wheelchair-move cat-icon"></i>
@@ -88,8 +83,6 @@
                                 <li><a href="#service-hospital"><i class="fa-solid fa-hospital-user"></i> Hospital Companion</a></li>
                             </ul>
                         </div>
-
-                        <!-- Category 3: Community & Emergency Support -->
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-hands-holding-child cat-icon"></i>
@@ -101,7 +94,6 @@
                                 <li><a href="#service-emergency"><i class="fa-solid fa-truck-medical"></i> 24/7 Emergency Support</a></li>
                             </ul>
                         </div>
-
                     </div>
                 </div>
             </li>
@@ -109,7 +101,6 @@
             <li><a href="{% url 'care_plans' %}">Care Plans</a></li>
             <li><a href="{% url 'news' %}" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
             
-            <!-- MORE DROPDOWN -->
             <li class="dropdown" id="dropdown-more">
                 <button type="button" class="dropdown-btn">
                     More <i class="fa-solid fa-chevron-down icon-arrow"></i>
@@ -123,7 +114,6 @@
 
             <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
 
-            <!-- Authentication Section -->
             {% if request.user.is_authenticated %}
                 <li class="dropdown" id="dropdown-profile">
                     <button type="button" class="dropdown-btn btn-login-nav">
@@ -161,7 +151,6 @@
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-overlay"></div>
-
         <div class="hero-text">
             <span class="badge">US Clinical Grade Standards</span>
             <h1>Professional Care & <span>Clinical Excellence</span> at Your Home</h1>
@@ -198,6 +187,142 @@
     </section>
 
     <script src="{% static 'header.js' %}"></script>
-    
+     
+    <!-- EXECUTIVE LEADERSHIP & FUTURE INNOVATION -->
+    <section class="leadership-section">
+        <div class="section-title">
+            <span>TTT CARE</span>
+            <h2>Executive Leadership & Future Innovation</h2>
+            <p>
+                Meet the visionary leaders guiding TTT CARE toward a future where
+                compassionate healthcare and advanced Artificial Intelligence work
+                together to improve lives, support families, and create healthier
+                communities worldwide.
+            </p>
+        </div>
+
+        <div class="leadership-container">
+            <!-- LEFT SIDE -->
+            <div class="leaders-column">
+                <!-- Chairman -->
+                <div class="leader-card">
+                    <img src="{% static 'LEADERSHIP/Tisan.png' %}" alt="Chairman & Strategic Advisor">
+                    <div class="leader-content">
+                        <h3>Chairman & Strategic Advisor</h3>
+                        <h4>Tisan Faroque</h4>
+                        <p>
+                            As Chairman & Strategic Advisor, he provides long-term
+                            strategic direction, corporate governance, and visionary
+                            leadership for TTT CARE. His mission is to build a
+                            trusted healthcare organization that combines compassion,
+                            innovation, and modern technology to serve humanity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- President -->
+                <div class="leader-card">
+                    <img src="{% static 'LEADERSHIP/Hamim.png' %}" alt="President & Chief Operating Officer">
+                    <div class="leader-content">
+                        <h3>President & Chief Operating Officer (COO)</h3>
+                        <h4>Md Khayrul Basar Hamim</h4>
+                        <p>
+                            The President & COO oversees day-to-day operations,
+                            healthcare service excellence, innovation, and community
+                            development. By leading operational strategy and
+                            organizational growth, he ensures every service reflects
+                            the values of quality, trust, and patient-centered care.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="vision-column">
+                <img src="{% static 'LEADERSHIP/robote.jpeg' %}" alt="Future AI Healthcare Robot">
+                <div class="vision-content">
+                    <span>Future Vision</span>
+                    <h2>AI-Powered Healthcare Assistant</h2>
+                    <p>
+                        TTT CARE is committed to shaping the future of healthcare by
+                        developing intelligent AI-assisted technologies that support
+                        both patients and caregivers.
+                    </p>
+                    <p>
+                        Our future healthcare assistant is envisioned to provide
+                        medication reminders, sleep support, health monitoring,
+                        wellness guidance, emergency alerts, and compassionate daily
+                        assistance for elderly individuals, patients, and families.
+                    </p>
+                    <p>
+                        By integrating Artificial Intelligence with human-centered
+                        care, TTT CARE aims to make healthcare more accessible,
+                        reliable, and supportive for communities around the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TTT CARE PROFESSIONAL FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Company Info -->
+            <div class="footer-box">
+                <h2 class="logo">
+                    TTT <span>CARE</span>
+                </h2>
+                <p>
+                    TTT CARE is an innovative healthcare organization 
+                    dedicated to compassionate care, advanced technology, 
+                    and AI-powered healthcare solutions for a healthier future.
+                </p>
+                <p>
+                    "Together We Care, Together We Build Healthier Lives."
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About TTT CARE</a></li>
+                    <li><a href="{% url 'home' %}">Healthcare Services</a></li>
+                    <li><a href="#">AI Healthcare</a></li>
+                    <li><a href="#">Leadership</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-box">
+                <h3>Our Services</h3>
+                <ul>
+                    <li>Healthcare Support</li>
+                    <li>Elderly Care</li>
+                    <li>Community Assistance</li>
+                    <li>AI Healthcare Technology</li>
+                    <li>Smart Patient Care</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-box">
+                <h3>Contact Information</h3>
+                <p>🏢 23 Crossen Street, Echuca, VIC 3564, Australia</p>
+                <p>☎ +61 415 775 163</p>
+                <p>✉ info@tttcare.com.au</p>
+                <p>🌐 www.tttcare.com.au</p>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+            <p>© 2026 TTT CARE Australia. All Rights Reserved.</p>
+            <p>Healthcare • Technology • Compassion • Innovation</p>
+        </div>
+    </footer>
+
 </body>
 </html>

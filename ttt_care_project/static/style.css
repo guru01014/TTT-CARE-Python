@@ -425,13 +425,14 @@
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
 /* ==========================================================================
    CRYSTAL CLEAR INTERNATIONAL GLASSMORPHISM
    ========================================================================== */
 .hero-section {
     position: relative;
     min-height: 90vh;
-    background: url('background/1.jpg') no-repeat center center/cover;
+    background: url('background/1.jpeg') no-repeat center center/cover;
     background-color: #0f172a; 
     display: flex;
     flex-direction: column;
@@ -443,20 +444,18 @@
     overflow: hidden;
 }
 
-/* ব্যাকগ্রাউন্ড ওভারলে একদম হালকা করা হয়েছে যাতে ছবি পরিষ্কার দেখা যায় */
 .hero-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(15, 23, 42, 0.35); /* কালচে ভাব কমিয়ে স্বচ্ছ করা হয়েছে */
-    backdrop-filter: blur(2px);          /* খুব হালকা ব্লার যাতে ছবি ফোকাস থাকে */
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     z-index: 1;
 }
 
-/* Hero Content Wrapper */
 .hero-text, .packages-container {
     position: relative;
     z-index: 2;
@@ -489,7 +488,7 @@
     line-height: 1.2;
     margin-bottom: 20px;
     color: #ffffff;
-    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5); /* লেখার নিচে শ্যাডো যাতে ব্যাকগ্রাউন্ডের ওপর পরিষ্কার ফুটে ওঠে */
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
 }
 
 .hero-text h1 span {
@@ -518,7 +517,6 @@
 }
 
 .package-card {
-    /* এটি একদম আসল ট্রান্সপারেন্ট কাঁচের লুক দিবে, পিছনের ছবি দেখা যাবে */
     background: rgba(255, 255, 255, 0.08); 
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -541,7 +539,6 @@
     box-shadow: 0 20px 40px rgba(2, 132, 199, 0.3);
 }
 
-/* Highlight / Featured Card */
 .package-card.highlight {
     background: rgba(2, 132, 199, 0.22);
     border: 2px solid #38bdf8;
@@ -549,7 +546,7 @@
 }
 
 .package-card.highlight:hover {
-        transform: scale(1.03) translateY(-8px);
+    transform: scale(1.03) translateY(-8px);
 }
 
 .save-tag {
@@ -595,7 +592,6 @@
     flex-grow: 1;
 }
 
-/* Plan Action Button */
 .btn-plan {
     display: inline-block;
     width: 100%;
@@ -616,9 +612,6 @@
     box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
 }
 
-/* ==========================================================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
-   ========================================================================== */
 @media (max-width: 991px) {
     .packages-container {
         grid-template-columns: 1fr;
@@ -635,5 +628,230 @@
     
     .hero-section {
         padding: 40px 20px;
+    }
+}
+
+/* ==========================================
+        EXECUTIVE LEADERSHIP SECTION
+=========================================== */
+.leadership-section {
+    padding: 80px 5%;
+    background-color: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+.section-title span {
+    color: #007bff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #111;
+    margin: 10px 0 20px 0;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 16px;
+}
+
+.leadership-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.leaders-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.vision-column {
+    flex: 1;
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.leader-card {
+    display: flex;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.leader-card:hover {
+    transform: translateY(-5px);
+}
+
+.leader-card img {
+    width: 140px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leader-content {
+    padding: 20px;
+}
+
+.leader-content h3 {
+    font-size: 15px;
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.leader-content h4 {
+    font-size: 20px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.leader-content p {
+    font-size: 14px;
+    color: #666;
+}
+
+.vision-column img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.vision-content {
+    padding: 30px;
+}
+
+.vision-content span {
+    color: #007bff;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.vision-content h2 {
+    font-size: 26px;
+    color: #111;
+    margin: 10px 0 15px 0;
+}
+
+.vision-content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+        PROFESSIONAL FOOTER
+=========================================== */
+.footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 60px 5% 20px 5%;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-box h2.logo {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-box h2.logo span {
+    color: #007bff;
+}
+
+.footer-box h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #fff;
+    position: relative;
+}
+
+.footer-box p {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 10px;
+}
+
+.footer-box ul li a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-box ul li a:hover {
+    color: #007bff;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+    color: #888;
+}
+
+/* ==========================================
+        RESPONSIVE DESIGN (MEDIA QUERIES)
+=========================================== */
+@media (max-width: 992px) {
+    .leadership-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .leader-card {
+        flex-direction: column;
+    }
+    
+    .leader-card img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
     }
 }
