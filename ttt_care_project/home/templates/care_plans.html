@@ -3,191 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTT CARE - Care Plans & Future Robotic Assistance</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Future Care Plan</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
         body {
-            background-color: #f8fafc;
-            color: #334155;
-            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
         }
         .container {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .header h1 {
-            font-size: 36px;
-            color: #0f172a;
-            margin-bottom: 10px;
-        }
-        .header p {
-            font-size: 16px;
-            color: #64748b;
-        }
-        .plans-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-        .plan-card {
             background: #ffffff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-        .plan-card:hover {
-            transform: translateY(-5px);
-        }
-        .plan-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-        .plan-content {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .plan-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
-        .plan-price {
-            font-size: 24px;
-            font-weight: 700;
-            color: #10b981;
-            margin-bottom: 16px;
-        }
-        .plan-features {
-            list-style: none;
-            margin-bottom: 24px;
-            flex-grow: 1;
-        }
-        .plan-features li {
-            font-size: 14px;
-            color: #475569;
-            margin-bottom: 10px;
-            position: relative;
-            padding-left: 20px;
-        }
-        .plan-features li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #10b981;
-            font-weight: bold;
-        }
-        .badge {
-            background: #dbeafe;
-            color: #1d4ed8;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 12px;
-            width: max-content;
-        }
-        .badge-future {
-            background: #ede9fe;
-            color: #6d28d9;
-        }
-        .btn {
-            display: block;
+        h1 {
             text-align: center;
-            background: #0f172a;
-            color: #ffffff;
-            padding: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.2s;
+            color: #2c3e50;
+            margin-bottom: 30px;
         }
-        .btn:hover {
-            background: #1e293b;
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            background-color: #f9fbfb;
+            border-radius: 4px;
         }
-        .btn-future {
-            background: #7c3aed;
+        .section h2 {
+            margin-top: 0;
+            font-size: 20px;
         }
-        .btn-future:hover {
-            background: #6d28d9;
+        ul {
+            margin: 10px 0 0 20px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="header">
-            <h1>Our Care Plans</h1>
-            <p>Tailored professional care services combined with cutting-edge future technology.</p>
+        <h1>My Future Care Plan</h1>
+
+        <!-- Health & Wellness -->
+        <div class="section" style="border-color: #27ae60;">
+            <h2 style="color: #27ae60;">1. Health & Wellness</h2>
+            <ul>
+                <li>Ensure 7-8 hours of quality sleep every night.</li>
+                <li>Engage in physical exercise or walking for at least 30 minutes daily.</li>
+                <li>Maintain a balanced, nutritious diet and stay hydrated.</li>
+                <li>Undergo a complete health check-up at least once a year.</li>
+            </ul>
         </div>
 
-        <div class="plans-grid">
-            <!-- Plan 1 -->
-            <div class="plan-card">
-                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80" alt="Standard Care" class="plan-img">
-                <div class="plan-content">
-                    <span class="badge">Standard</span>
-                    <h3 class="plan-title">24-Hour Support</h3>
-                    <div class="plan-price">A$350</div>
-                    <ul class="plan-features">
-                        <li>Basic clinical assistance</li>
-                        <li>Daily health vitals check</li>
-                        <li>Dedicated care specialist</li>
-                    </ul>
-                    <a href="#" class="btn">Book 24h Plan</a>
-                </div>
-            </div>
+        <!-- Career & Professional Growth -->
+        <div class="section" style="border-color: #e67e22;">
+            <h2 style="color: #e67e22;">2. Career & Professional Growth</h2>
+            <ul>
+                <li>Learn new technologies or skills to enhance workplace competence.</li>
+                <li>Set clear goals and complete tasks efficiently within deadlines.</li>
+                <li>Expand professional networks and communication channels.</li>
+                <li>Maintain a healthy work-life balance to reduce stress.</li>
+            </ul>
+        </div>
 
-            <!-- Plan 2 -->
-            <div class="plan-card">
-                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80" alt="Extended Support" class="plan-img">
-                <div class="plan-content">
-                    <span class="badge">Popular</span>
-                    <h3 class="plan-title">Extended Support (3 Days)</h3>
-                    <div class="plan-price">A$950</div>
-                    <ul class="plan-features">
-                        <li>Comprehensive daily monitoring</li>
-                        <li>Dedicated assistance & medicine tracking</li>
-                        <li>Tax included</li>
-                    </ul>
-                    <a href="#" class="btn">Book 3 Days Plan</a>
-                </div>
-            </div>
+        <!-- Financial Security -->
+        <div class="section" style="border-color: #8e44ad;">
+            <h2 style="color: #8e44ad;">3. Financial Security</h2>
+            <ul>
+                <li>Save a fixed percentage of income on a regular basis.</li>
+                <li>Build and maintain an emergency fund for unexpected expenses.</li>
+                <li>Plan smart investments in profitable sectors.</li>
+                <li>Keep personal expenses in check by following a strict budget.</li>
+            </ul>
+        </div>
 
-            <!-- Plan 3 (Future Robotic Business Integration) -->
-            <div class="plan-card" style="border: 2px solid #7c3aed;">
-                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" alt="Robotic Care" class="plan-img">
-                <div class="plan-content">
-                    <span class="badge badge-future">🚀 Coming Soon</span>
-                    <h3 class="plan-title">Robotic & AI Smart Care</h3>
-                    <div class="plan-price" style="color: #7c3aed;">A$2,450</div>
-                    <ul class="plan-features">
-                        <li>AI-powered health monitoring sensors</li>
-                        <li>Automated medication dispenser</li>
-                        <li>24/7 Robotic telepresence support</li>
-                        <li>Next-gen smart home health integration</li>
-                    </ul>
-                    <a href="#" class="btn btn-future">Join Waitlist</a>
-                </div>
-            </div>
+        <!-- Personal & Mental Growth -->
+        <div class="section" style="border-color: #e74c3c;">
+            <h2 style="color: #e74c3c;">4. Personal & Mental Growth</h2>
+            <ul>
+                <li>Cultivate the habit of reading books and acquiring new knowledge.</li>
+                <li>Spend quality time with family and friends.</li>
+                <li>Practice meditation or pursue hobbies to manage mental stress.</li>
+                <li>Contribute positively to society through community or volunteer work.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Future Care Plan. Wishing you a well-organized and successful life!</p>
         </div>
     </div>
 
