@@ -327,3 +327,27 @@ def our_mission_view(request):
   
 def aged_care_view(request):
     return render(request, 'aged_care.html')
+  
+def skilled_nursing_view(request):
+    return render(request, 'skilled_nursing.html')
+
+def post_surgery_view(request):
+    return render(request, 'post_surgery.html')
+
+def disability_support_view(request):
+    return render(request, 'disability_support.html')
+
+def dementia_care_view(request):
+    return render(request, 'dementia_care.html')
+  
+def hospital_companion_view(request):
+    return render(request, 'hospital_companion.html')
+  
+def in_home_community_care_view(request):
+    return render(request, 'in_home_community_care.html')
+  
+def respite_care_view(request):
+    return render(request, 'respite_care.html')
+  
+def emergency_support_view(request):
+    return render(request, 'emergency_support.html')

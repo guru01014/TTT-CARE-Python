@@ -25,6 +25,14 @@ urlpatterns = [
     path('care-plans/', views.care_plans_view, name='care_plans'),
     path('our-mission/', views.our_mission_view, name='our_mission'),
     path('aged-care/', views.aged_care_view, name='aged_care'),
+    path('skilled-nursing/', views.skilled_nursing_view, name='skilled_nursing'),
+    path('post-surgery/', views.post_surgery_view, name='post_surgery'),
+    path('disability-support/', views.disability_support_view, name='disability_support'),
+    path('dementia-care/', views.dementia_care_view, name='dementia_care'),
+    path('hospital-companion/', views.hospital_companion_view, name='hospital_companion'),
+    path('in-home-community-care/', views.in_home_community_care_view, name='in_home_community_care'),
+    path('respite-care/', views.respite_care_view, name='respite_care'),
+    path('emergency-support/', views.emergency_support_view, name='emergency_support'),
 ]
 
 if settings.DEBUG:
